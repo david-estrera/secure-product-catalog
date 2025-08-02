@@ -1,0 +1,27 @@
+<header>
+    <nav>
+        <a href="/" class="brand">Secure Product Catalog</a>
+        <ul>
+            <% if (user) { %>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <% if (user.role === 'customer') { %>
+                    <li><a href="/catalog">Catalog</a></li>
+                <% } %>
+                <% if (user.role === 'admin' || user.role === 'product_manager') { %>
+                    <li><a href="/products">Manage Products</a></li>
+                <% } %>
+                <% if (user.role === 'admin') { %>
+                    <li><a href="/admin/logs">Audit Logs</a></li>
+                <% } %>
+                <li>
+                    <form action="/logout" method="POST" style="display: inline;">
+                        <button type="submit" class="nav-button">Logout</button>
+                    </form>
+                </li>
+            <% } else { %>
+                <li><a href="/login">Login</a></li>
+                <li><a href="/register">Register</a></li>
+            <% } %>
+        </ul>
+    </nav>
+</header>

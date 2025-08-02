@@ -1,0 +1,17 @@
+<h1>Welcome to your Dashboard, <%= user.fullName %></h1>
+<p>Your role is: <strong><%= user.role %></strong></p>
+
+<div class="info-box">
+    <h2>Account Security</h2>
+    <% if (lastLogin) { %>
+        <p>Your last successful login was on: <%= new Date(lastLogin).toLocaleString() %></p>
+    <% } else { %>
+        <p>This is your first login.</p>
+    <% } %>
+
+    <% if (lastLoginAttempt) { %>
+        <p>The last activity (successful or not) on your account was at: <%= new Date(lastLoginAttempt).toLocaleString() %></p>
+    <% } %>
+
+    <a href="/change-password" class="btn">Change Your Password</a>
+</div>

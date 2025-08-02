@@ -1,0 +1,7 @@
+<h1>Edit Product: <%= product.name %></h1>
+<div class="form-container">
+    <form action="/products/<%= product.id %>/update" method="POST">
+        <%- include('_form_fields', { product: product }) %>
+        <button type="submit" class="btn">Update Product</button>
+    </form>
+</div>

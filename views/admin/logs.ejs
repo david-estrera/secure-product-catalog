@@ -1,0 +1,30 @@
+<h1>Audit Logs</h1>
+<p>Displaying the last 100 security events.</p>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Timestamp</th>
+            <th>User ID</th>
+            <th>Action Type</th>
+            <th>IP Address</th>
+            <th>Details</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% if (logs.length > 0) { %>
+            <% logs.forEach(log => { %>
+                <tr>
+                    <td><%= new Date(log.timestamp).toLocaleString() %></td>
+                    <td><%= log.user_id || 'N/A' %></td>
+                    <td><%= log.action_type %></td>
+                    <td><%= log.ip_address || 'N/A' %></td>
+                    <td><pre><%= JSON.stringify(log.details, null, 2) %></pre></td>
+                </tr>
+            <% }); %>
+        <% } else { %>
+            <tr>
+                <td colspan="5">No audit logs found.</td>
+            </tr>
+        <% } %>
+    </tbody>
+</table>

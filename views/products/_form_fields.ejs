@@ -1,0 +1,16 @@
+<div class="form-group">
+    <label for="name">Product Name</label>
+    <input type="text" id="name" name="name" value="<%= typeof product!== 'undefined'? product.name : '' %>" required>
+</div>
+<div class="form-group">
+    <label for="description">Description</label>
+    <textarea id="description" name="description"><%= typeof product!== 'undefined'? product.description : '' %></textarea>
+</div>
+<div class="form-group">
+    <label for="price">Price</label>
+    <input type="number" id="price" name="price" step="0.01" value="<%= typeof product!== 'undefined'? product.price : '' %>" required>
+</div>
+<div class="form-group">
+    <label for="stock_quantity">Stock Quantity</label>
+    <input type="number" id="stock_quantity" name="stock_quantity" value="<%= typeof product!== 'undefined'? product.stock_quantity : '' %>" required>
+</div>
